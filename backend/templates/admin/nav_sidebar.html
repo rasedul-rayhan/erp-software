@@ -1,0 +1,55 @@
+{% load i18n %}
+<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="{% translate 'Toggle navigation' %}"></button>
+<nav class="sticky maison-admin-sidebar" id="nav-sidebar" aria-label="{% translate 'Sidebar' %}">
+  <input type="search" id="nav-filter"
+         placeholder="{% translate 'Filter navigation…' %}"
+         aria-label="{% translate 'Filter navigation items' %}">
+  <a class="maison-sidebar-dashboard{% if request.path == '/admin/' %} is-current{% endif %}"
+     href="{% url 'admin:index' %}">Dashboard</a>
+  <details class="maison-sidebar-group maison-crm-menu"{% if '/admin/agent-dashboard/' in request.path or '/admin/store/order/' in request.path %} open{% endif %}>
+    <summary>CRM</summary>
+    <table class="maison-sidebar-table">
+      <tbody>
+        <tr><th scope="row"><a href="/admin/agent-dashboard/">Agent Dashboard</a></th></tr>
+        <tr><th scope="row">
+          <a href="/admin/agent-orders/">Orders</a>
+        </th></tr>
+      </tbody>
+    </table>
+  </details>
+  {% if available_apps %}
+    {% for app in available_apps %}
+      {% if app.app_label != "crm" %}
+      <details class="maison-sidebar-group app-{{ app.app_label }}"{% if app.app_url in request.path|urlencode %} open{% endif %}>
+        <summary>{{ app.name }}</summary>
+        <table class="maison-sidebar-table">
+          <tbody>
+            {% for model in app.models %}
+              {% if model.object_name != "Order" and model.object_name != "Customer" %}
+              <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+                <th scope="row">
+                  {% if model.admin_url %}
+                    <a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>{{ model.name }}</a>
+                  {% else %}
+                    {{ model.name }}
+                  {% endif %}
+                </th>
+              </tr>
+              {% if model.object_name == "Product" and model.add_url %}
+                <tr class="maison-sidebar-add-row">
+                  <th scope="row">
+                    <a class="maison-sidebar-add" href="{{ model.add_url }}">＋ Add product</a>
+                  </th>
+                </tr>
+              {% endif %}
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </details>
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    <p class="maison-sidebar-empty">{% translate 'You don’t have permission to view or edit anything.' %}</p>
+  {% endif %}
+</nav>

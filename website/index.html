@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAISON – Classic style, modern living</title>
+<meta name="description" content="Timeless pieces, made for today. Shop women, men, accessories and gifts, delivered across Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announce">MAISON DEMO STORE &nbsp;·&nbsp; SAMPLE PRICES &nbsp;·&nbsp; NO REAL ORDERS OR PAYMENTS</div>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo">MAISON</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="#all-products" data-nav-filter="all">New In</a>
+      <a href="#all-products" data-nav-filter="women">Women</a>
+      <a href="#all-products" data-nav-filter="men">Men</a>
+      <a href="#all-products" data-nav-filter="accessories">Accessories</a>
+      <a href="#offers" data-nav-offers>Offers <span class="nav-offer-count" id="offers-count" data-offer-count>3</span></a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-control">
+        <label class="sr-only" for="site-search">Search products</label>
+        <input id="site-search" type="search" placeholder="Search products..." autocomplete="off" hidden>
+        <button class="icon-button search-toggle" type="button" aria-label="Search" aria-expanded="false" aria-controls="site-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        </button>
+      </div>
+      <a class="icon-button" href="account.html" aria-label="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+      </a>
+      <a class="icon-button cart-toggle" href="checkout.html" aria-label="Go to checkout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </a>
+    </div>
+    <div class="cart-status" id="cart-status" role="status" aria-live="polite"></div>
+  </div>
+</header>
+
+<main>
+  <section class="container hero">
+    <div>
+      <div class="eyebrow">Winter Collection</div>
+      <h1>Timeless pieces, made for today.</h1>
+      <p>Carefully chosen essentials with classic craftsmanship and a modern edge. Delivered to your door across Bangladesh.</p>
+      <div class="hero-actions">
+        <a href="#all-products" class="btn btn-primary">Shop Collection</a>
+        <a href="about.html" class="btn">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Homepage highlights">
+      <img class="hero-img" src="images/hero.svg" alt="Winter collection coat">
+      <img class="hero-img" src="images/p2.svg" alt="Classic shirt from the winter collection" hidden>
+      <img class="hero-img" src="images/p3.svg" alt="Watch from the winter collection" hidden>
+      <button class="hero-arrow hero-prev" type="button" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="hero-arrow hero-next" type="button" aria-label="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <div class="hero-dots" role="group" aria-label="Choose collection image">
+        <button class="hero-dot active" type="button" aria-label="Show image 1" aria-pressed="true"></button>
+        <button class="hero-dot" type="button" aria-label="Show image 2" aria-pressed="false"></button>
+        <button class="hero-dot" type="button" aria-label="Show image 3" aria-pressed="false"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container categories" data-cms-section-container="categories">
+    <h2 class="section-title" data-cms-section="categories" style="margin-bottom:32px">Shop by Category</h2>
+    <div class="category-grid">
+      <a href="#all-products" class="category-card c1" data-category-link="women"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l6 6 6-6M18 6l-2 14 6 2-10 20h24L26 22l6-2-2-14"/></svg>Women</a>
+      <a href="#all-products" class="category-card c2" data-category-link="men"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L8 12l4 8 5-2v22h14V18l5 2 4-8-10-6c-1 3-3 5-6 5s-5-2-6-5z"/></svg>Men</a>
+      <a href="#all-products" class="category-card c3" data-category-link="accessories"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 3h10l1 9H18zM18 36h12l-1 9H19z"/><circle cx="24" cy="24" r="12"/><path d="M24 24v-6M24 24l4 3"/></svg>Accessories</a>
+      <a href="#all-products" class="category-card c4" data-category-link="gifts"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6h8M20 6c0 7-8 9-8 21 0 8 5 15 12 15s12-7 12-15c0-12-8-14-8-21"/></svg>Gifts</a>
+    </div>
+  </section>
+
+  <section class="products-section alt" id="featured-section" data-cms-section-container="featured">
+    <div class="container">
+      <h2 class="section-title" data-cms-section="featured">Best Sellers</h2>
+      <p class="section-sub" data-cms-section="featured">Our most loved pieces this season · Sample prices</p>
+      <div class="product-grid" id="featured-grid"></div>
+      <div class="center"><a href="#all-products" class="btn">View All Products</a></div>
+    </div>
+  </section>
+
+  <section class="products-section offers-section" id="offers" data-cms-section-container="offers">
+    <div class="container">
+      <h2 class="section-title" data-cms-section="offers">Offers</h2>
+      <p class="section-sub" data-cms-section="offers">Limited-time sample prices · Offers are for demonstration</p>
+      <div class="product-grid" id="offers-grid"></div>
+    </div>
+  </section>
+
+  <section class="products-section" id="all-products" data-cms-section-container="all-products">
+    <div class="container">
+      <h2 class="section-title" data-cms-section="all-products">All Products</h2>
+      <p class="section-sub" data-cms-section="all-products" style="margin-bottom:28px">Browse the full collection · Sample prices in BDT</p>
+      <div class="filters" role="group" aria-label="Filter products">
+        <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="women" aria-pressed="false">Women</button>
+        <button class="filter" data-filter="men" aria-pressed="false">Men</button>
+        <button class="filter" data-filter="accessories" aria-pressed="false">Accessories</button>
+        <button class="filter" data-filter="gifts" aria-pressed="false">Gifts</button>
+      </div>
+      <p class="product-result-count" id="product-result-count" aria-live="polite"></p>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="product-empty" id="product-empty" hidden>No matching products found.</p>
+    </div>
+  </section>
+
+  <section class="sale" id="sale" data-cms-section-container="sale">
+    <div class="eyebrow">The seasonal edit</div>
+    <h2 data-cms-section="sale">Timeless essentials for modern living</h2>
+    <a href="#all-products" class="btn btn-light">Shop the Collection</a>
+  </section>
+
+  <section class="container features">
+    <div><h3>Delivery Options</h3><p>Demo delivery fee shown at checkout</p></div>
+    <div><h3>Customer Care</h3><p>Return policy details will be added before launch</p></div>
+    <div><h3>Order Checkout</h3><p>Order details are saved to the store database</p></div>
+  </section>
+
+  <section class="stats" id="stats" aria-label="Maison statistics">
+    <div class="stat"><strong data-counter="1200" data-suffix="+">0</strong><span>Happy customers</span></div>
+    <div class="stat"><strong data-counter="64" data-suffix="+">0</strong><span>Curated styles</span></div>
+    <div class="stat"><strong data-counter="32" data-suffix="">0</strong><span>Districts delivered</span></div>
+  </section>
+
+  <section class="newsletter" id="newsletter">
+    <h2>Join the Maison list</h2>
+    <p>New arrivals and private offers, straight to your inbox.</p>
+    <form id="newsletter-form" novalidate>
+      <label for="email" class="sr-only">Email address</label>
+      <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required aria-describedby="form-msg">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="form-msg" id="form-msg" role="status"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">MAISON</div>
+        <p class="footer-about">Classic style, modern living. Carefully chosen pieces, delivered across Bangladesh.</p>
+        <div class="social"><span>Social links will be added before launch</span></div>
+      </div>
+      <div class="footer-col"><h4>Shop</h4><a href="#all-products">All Products</a><a href="index.html?category=women#all-products">Women</a><a href="index.html?category=men#all-products">Men</a><a href="index.html?category=accessories#all-products">Accessories</a><a href="index.html?category=gifts#all-products">Gifts</a></div>
+      <div class="footer-col"><h4>Customer Care</h4><a href="shipping-returns.html">Shipping &amp; Returns</a><a href="size-guide.html">Size Guide</a><a href="track-order.html">Track Order</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+      <div class="footer-col"><h4>About &amp; Legal</h4><a href="about.html">About Maison</a><a href="account.html">Account</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+    </div>
+    <div class="payments">
+      <span>Preview catalog · Orders are stored; payment and delivery are not connected</span>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Maison. All rights reserved.</span>
+      <nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script src="site.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

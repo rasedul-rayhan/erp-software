@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: maison
+      POSTGRES_USER: maison
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - maison-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maison -d maison"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgres://maison:${POSTGRES_PASSWORD}@postgres:5432/maison
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      DJANGO_ADMIN_USERNAME: ${DJANGO_ADMIN_USERNAME:?Set DJANGO_ADMIN_USERNAME in .env}
+      DJANGO_ADMIN_EMAIL: ${DJANGO_ADMIN_EMAIL:?Set DJANGO_ADMIN_EMAIL in .env}
+      DJANGO_ADMIN_PASSWORD: ${DJANGO_ADMIN_PASSWORD:?Set DJANGO_ADMIN_PASSWORD in .env}
+      WEBSITE_DIR: /app/website
+      MEDIA_ROOT: /app/media
+      DELIVERY_FEE_PAISA: ${DELIVERY_FEE_PAISA:-8000}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-3}
+      GUNICORN_THREADS: ${GUNICORN_THREADS:-4}
+      DEBUG: "true"
+    volumes:
+      - maison-media-data:/app/media
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  maison-postgres-data:
+  maison-media-data:

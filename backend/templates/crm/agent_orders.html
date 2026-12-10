@@ -1,0 +1,108 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block bodyclass %}{{ block.super }} maison-orders-page{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'store/crm_orders.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="crm-orders-breadcrumb">
+    <a href="{% url 'admin:index' %}">Dashboard</a>
+    / Order Management / <strong>Orders</strong>
+  </div>
+  <header class="crm-orders-header">
+    <div>
+      <h1>Orders</h1>
+      <p>Manage all orders</p>
+    </div>
+    <div class="crm-orders-actions">
+      <button type="button" onclick="window.print()">&#9645; Print</button>
+      <button type="button" onclick="alert('Import is available for admin configuration.')">⇧ Import</button>
+      <a href="{{ request.get_full_path }}">&#8635; Refresh</a>
+    </div>
+  </header>
+
+  <nav class="crm-status-tabs" aria-label="Order status filters">
+    {% for tab in tabs %}
+      <a class="{% if tab.active %}active{% endif %}" href="/admin/agent-orders/?tab={{ tab.key }}">
+        <span>{{ tab.label }}</span>
+        <b>{{ tab.count }}</b>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="crm-orders-panel">
+    <form class="crm-orders-toolbar" method="get">
+      <input type="hidden" name="tab" value="{{ active_tab }}">
+      <label class="crm-search">
+        <span>⌕</span>
+        <input type="search" name="q" value="{{ search }}" placeholder="Search by order ID, customer name, phone, invoice...">
+      </label>
+      <select aria-label="Sort by"><option>Sort by</option></select>
+      <select aria-label="Customer type"><option>Customer Type</option></select>
+      <select aria-label="Problems"><option>Problems</option></select>
+      <select aria-label="Products"><option>Products</option></select>
+      <select aria-label="Date"><option>Date</option></select>
+    </form>
+
+    <div class="crm-orders-table-wrap">
+      <table class="crm-orders-table">
+        <thead>
+          <tr>
+            <th><input type="checkbox" aria-label="Select all"></th>
+            <th>DATE &amp; TIME &#8597;</th>
+            <th>ORDER NO</th>
+            <th>CUSTOMER</th>
+            <th>PRODUCTS &amp; VARIANTS</th>
+            <th>SUCCESS RATE</th>
+            <th>ORDER SUMMARY</th>
+            <th>STATUS</th>
+            <th>OPEN</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td><input type="checkbox" aria-label="Select order"></td>
+              <td>{{ order.created_at|date:"M j, Y · g:i A" }}</td>
+              <td><a href="{% url 'admin:store_order_change' order.pk %}">{{ order.public_reference }}</a></td>
+              <td>
+                {{ order.customer_name }}<br>
+                <a href="tel:{{ order.phone_e164 }}">{{ order.phone_e164 }}</a>
+              </td>
+              <td>{% for item in order.items.all|slice:":3" %}{{ item.product_name }} × {{ item.quantity }}<br>{% empty %}—{% endfor %}</td>
+              <td>—</td>
+              <td>৳{{ order.total_taka }}</td>
+              <td><span class="crm-status">{{ order.get_status_display }}</span></td>
+              <td>{{ order.assigned_agent|default:"—" }}</td>
+              <td><a class="crm-open-action" href="{% url 'admin:store_order_change' order.pk %}">Open</a></td>
+            </tr>
+          {% empty %}
+            <tr class="crm-empty-row">
+              <td colspan="10">
+                <div class="crm-empty-icon">▱</div>
+                <p>No records found. Try changing filters or the date range.</p>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if orders.has_other_pages %}
+        <nav class="crm-pagination" aria-label="Order pages">
+          {% if orders.has_previous %}
+            <a href="?tab={{ active_tab }}&q={{ search|urlencode }}&page={{ orders.previous_page_number }}">Previous</a>
+          {% endif %}
+          <span>Page {{ orders.number }} of {{ orders.paginator.num_pages }} · {{ orders.paginator.count }} orders</span>
+          {% if orders.has_next %}
+            <a href="?tab={{ active_tab }}&q={{ search|urlencode }}&page={{ orders.next_page_number }}">Next</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

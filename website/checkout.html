@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout – MAISON</title>
+  <meta name="description" content="Review your MAISON cart and enter delivery details.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout-body">
+  <header class="checkout-header">
+    <div class="container checkout-header-inner">
+      <a href="index.html" class="logo">MAISON</a>
+      <a href="index.html#all-products" class="back-to-shop">Continue shopping</a>
+    </div>
+  </header>
+
+  <main class="container checkout-page">
+    <div class="checkout-intro">
+      <div class="eyebrow">Place an order</div>
+      <h1>Complete your order</h1>
+      <p>Your cart is saved in this browser until checkout. Placed orders and delivery details are saved to the store database.</p>
+    </div>
+
+    <div class="checkout-layout">
+      <section class="checkout-form-panel" aria-labelledby="delivery-title">
+        <h2 id="delivery-title">Delivery details</h2>
+        <form id="checkout-form">
+          <div class="checkout-fields">
+            <label class="checkout-field" for="customer-name">
+              Full name
+              <input id="customer-name" name="name" type="text" autocomplete="name" required minlength="2">
+            </label>
+            <label class="checkout-field" for="customer-phone">
+              Phone number
+              <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label class="checkout-field checkout-field-full" for="customer-email">
+              Email address
+              <input id="customer-email" name="email" type="email" autocomplete="email" required>
+            </label>
+            <label class="checkout-field checkout-field-full" for="customer-address">
+              Street address
+              <input id="customer-address" name="address" type="text" autocomplete="street-address" required>
+            </label>
+            <label class="checkout-field" for="customer-city">
+              City / Town
+              <input id="customer-city" name="city" type="text" autocomplete="address-level2" required>
+            </label>
+            <label class="checkout-field" for="customer-district">
+              District
+              <input id="customer-district" name="district" type="text" autocomplete="address-level1" required>
+            </label>
+          </div>
+
+          <fieldset class="payment-method">
+            <legend>Payment method</legend>
+            <label><input type="radio" name="payment" value="cod" checked> Cash on delivery</label>
+            <p>Pay in cash when your order is delivered.</p>
+          </fieldset>
+
+          <p class="checkout-feedback" id="checkout-feedback" role="status" aria-live="polite"></p>
+          <button class="btn btn-primary place-order" id="place-order" type="submit">Place order</button>
+        </form>
+
+        <section class="order-confirmation" id="order-confirmation" aria-live="polite" hidden>
+          <div class="eyebrow">Thank you</div>
+          <h2>Order received</h2>
+          <p>Your order <strong id="order-reference"></strong> has been saved. Total due on delivery: <strong id="order-total"></strong>.</p>
+          <a class="btn btn-primary" href="index.html">Return to MAISON</a>
+          <a class="checkout-empty-link" id="track-demo-order" href="track-order.html">Track this order</a>
+        </section>
+      </section>
+
+      <aside class="order-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary <span id="summary-count">(0)</span></h2>
+        <div class="checkout-items" id="checkout-items"></div>
+        <div class="checkout-totals">
+          <div><span>Subtotal</span><strong id="checkout-subtotal">৳0</strong></div>
+          <div><span>Delivery fee</span><strong id="delivery-fee">৳80</strong></div>
+          <div class="checkout-grand-total"><span>Total</span><strong id="checkout-total">৳80</strong></div>
+        </div>
+        <a class="checkout-empty-link" href="index.html#all-products" id="empty-cart-link" hidden>Browse products</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div><div class="footer-logo">MAISON</div><p class="footer-about">A demo storefront for timeless everyday style.</p><a href="about.html">About Maison</a></div>
+        <div class="footer-col"><h4>Customer Care</h4><a href="shipping-returns.html">Shipping &amp; Returns</a><a href="size-guide.html">Size Guide</a><a href="track-order.html">Track Order</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Account &amp; Legal</h4><a href="account.html">Account</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Maison · Demo preview</span><nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div>
+    </div>
+  </footer>
+  <script src="products.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

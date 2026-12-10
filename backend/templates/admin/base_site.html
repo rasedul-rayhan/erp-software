@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | MAISON CMS{% endblock %}
+
+{% block branding %}
+  <div id="site-name">
+    <a class="maison-admin-brand" href="{% url 'admin:index' %}">
+      <span class="maison-admin-mark">M</span>
+      <span>MAISON <small>CONTENT MANAGEMENT</small></span>
+    </a>
+    <a class="maison-dashboard-home" href="{% url 'admin:index' %}">Dashboard</a>
+  </div>
+{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'store/admin.css' %}">
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends "admin/base_site.html" %}
+{% load admin_dashboard crm_dashboard %}
+
+{% block bodyclass %}{{ block.super }} maison-dashboard-page{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+
+{% block content %}
+  {% dashboard_stats as stats %}
+  <section class="maison-welcome">
+    <div>
+      <p class="maison-eyebrow">STORE OVERVIEW</p>
+      <h1>Dashboard</h1>
+      <p>Sales and order activity at a glance.</p>
+    </div>
+  </section>
+
+  <section class="maison-date-filter-panel" aria-label="Filter dashboard by date">
+    <form class="maison-date-filter" method="get" action="{% url 'admin:index' %}">
+      <label>
+        From date
+        <input type="date" name="start_date" value="{{ stats.start_date }}">
+      </label>
+      <label>
+        To date
+        <input type="date" name="end_date" value="{{ stats.end_date }}">
+      </label>
+      <button type="submit">Apply dates</button>
+      {% if stats.has_date_filter or stats.date_error %}
+        <a href="{% url 'admin:index' %}">Clear</a>
+      {% endif %}
+    </form>
+    {% if stats.date_error %}
+      <p class="maison-date-filter-error" role="alert">{{ stats.date_error }}</p>
+    {% elif stats.has_date_filter %}
+      <p class="maison-date-filter-note">Showing orders in the selected date range. Sales exclude cancelled orders.</p>
+    {% else %}
+      <p class="maison-date-filter-note">Showing all order history. Sales exclude cancelled orders.</p>
+    {% endif %}
+  </section>
+
+  <section class="maison-metrics" aria-label="Sales and order overview">
+    <a class="maison-metric maison-metric-sales" href="{% url 'admin:store_order_changelist' %}">
+      <span class="maison-metric-label">Sales value</span>
+      <strong>{{ stats.sales_value }}</strong>
+      <small>Order totals excluding cancelled orders</small>
+    </a>
+    <a class="maison-metric" href="{% url 'admin:store_order_changelist' %}">
+      <span class="maison-metric-label">Total orders</span>
+      <strong>{{ stats.total_orders }}</strong>
+      <small>All orders received</small>
+    </a>
+    <a class="maison-metric maison-metric-attention" href="{% url 'admin:store_order_changelist' %}?status__exact=pending">
+      <span class="maison-metric-label">Pending orders</span>
+      <strong>{{ stats.pending_orders }}</strong>
+      <small>Waiting for confirmation</small>
+    </a>
+    <a class="maison-metric" href="{% url 'admin:store_order_changelist' %}?status__in=confirmed%2Cprocessing%2Cshipped">
+      <span class="maison-metric-label">In progress</span>
+      <strong>{{ stats.processing_orders }}</strong>
+      <small>Confirmed, processing, or shipped</small>
+    </a>
+    <a class="maison-metric" href="{% url 'admin:store_order_changelist' %}?status__exact=delivered">
+      <span class="maison-metric-label">Delivered</span>
+      <strong>{{ stats.delivered_orders }}</strong>
+      <small>Successfully delivered</small>
+    </a>
+  </section>
+
+  {% crm_stats as crm %}
+  <section class="maison-crm-overview" aria-label="CRM overview">
+    <div class="maison-section-heading">
+      <h2>CRM</h2>
+      <a href="{% url 'admin:crm_customer_changelist' %}">Open CRM →</a>
+    </div>
+    <div class="maison-metrics">
+      <a class="maison-metric" href="{% url 'admin:crm_lead_changelist' %}">
+        <span class="maison-metric-label">Open leads</span>
+        <strong>{{ crm.open_leads }}</strong>
+        <small>Not converted or lost</small>
+      </a>
+      <a class="maison-metric" href="{% url 'admin:crm_deal_changelist' %}">
+        <span class="maison-metric-label">Open pipeline</span>
+        <strong>{{ crm.pipeline_value }}</strong>
+        <small>{{ crm.open_deals }} deals not won or lost</small>
+      </a>
+      <a class="maison-metric maison-metric-attention" href="{% url 'admin:crm_activity_changelist' %}">
+        <span class="maison-metric-label">Overdue follow-ups</span>
+        <strong>{{ crm.overdue_activities }}</strong>
+        <small>{{ crm.upcoming_activities }} upcoming activities</small>
+      </a>
+    </div>
+  </section>
+
+  <section class="maison-daily-sales">
+    <div class="maison-section-heading">
+      <h2>Daily orders &amp; sales</h2>
+    </div>
+    {% if stats.daily_breakdown %}
+      <div class="maison-table-wrap">
+        <table class="maison-orders-table">
+          <thead>
+            <tr><th>Date</th><th>Orders</th><th>Sales value</th></tr>
+          </thead>
+          <tbody>
+            {% for day in stats.daily_breakdown %}
+              <tr>
+                <td>{{ day.date|date:"M j, Y" }}</td>
+                <td>{{ day.order_count }}</td>
+                <td>{{ day.sales_value }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="maison-empty-orders">No orders found for the selected date range.</p>
+    {% endif %}
+  </section>
+
+  <section class="maison-recent-orders">
+    <div class="maison-section-heading">
+      <h2>Latest orders in this range</h2>
+      <a href="{% url 'admin:store_order_changelist' %}">View all orders →</a>
+    </div>
+    {% if stats.recent_orders %}
+      <div class="maison-table-wrap">
+        <table class="maison-orders-table">
+          <thead>
+            <tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            {% for order in stats.recent_orders %}
+              <tr>
+                <td><a href="{% url 'admin:store_order_change' order.pk %}">{{ order.reference }}</a></td>
+                <td>{{ order.customer }}</td>
+                <td><span class="maison-status">{{ order.status }}</span></td>
+                <td>{{ order.total }}</td>
+                <td>{{ order.created_at|date:"M j, Y · g:i A" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="maison-empty-orders">No orders yet. New customer orders will appear here.</p>
+    {% endif %}
+  </section>
+{% endblock %}
